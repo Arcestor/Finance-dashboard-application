@@ -44,6 +44,7 @@ http://localhost:5000
 - `PORT`: Port used by the Express server
 - `MONGO_URI`: MongoDB connection string
 - `JWT_SECRET`: Secret used to sign JWT tokens
+- `NODE_ENV`: Set to `production` on Render
 
 ## API Endpoints
 
@@ -121,3 +122,34 @@ http://localhost:5000
 - `createdBy` is always taken from the logged-in user's token, not from the request body
 - `analyst` currently has the same permissions as `viewer`
 - deleting a record means soft delete only by setting `isDeleted` to `true`
+
+## Render Deployment
+
+1. Create a MongoDB Atlas cluster and database user.
+2. Add `0.0.0.0/0` to the Atlas IP access list so Render can connect.
+3. In Render, create a new Web Service from this GitHub repository.
+4. Render can read [render.yaml](B:\backend\Finance-Dashboard\render.yaml), or you can set these manually:
+
+```text
+Build Command: npm install
+Start Command: npm start
+Health Check Path: /
+```
+
+5. Add these environment variables in Render:
+
+```env
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/finance_dashboard?retryWrites=true&w=majority&appName=Cluster0
+JWT_SECRET=replace_with_a_long_random_secret
+PORT=10000
+NODE_ENV=production
+```
+
+6. Deploy and test:
+
+```text
+GET /
+POST /api/auth/register
+POST /api/auth/login
+GET /api/dashboard/summary
+```

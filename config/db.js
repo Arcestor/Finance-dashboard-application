@@ -1,14 +1,18 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-  const mongoURI =
-    process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/finance_dashboard';
+  const mongoURI = process.env.MONGO_URI;
+
+  if (!mongoURI) {
+    throw new Error('MONGO_URI is not set');
+  }
 
   try {
     await mongoose.connect(mongoURI);
     console.log('MongoDB connected');
   } catch (error) {
     console.error(`MongoDB connection failed: ${error.message}`);
+    throw error;
   }
 };
 
