@@ -67,6 +67,12 @@ http://localhost:5000
 - `GET /api/dashboard/trends`
 - `GET /api/dashboard/recent`
 
+### Users
+
+- `GET /api/users`
+- `PUT /api/users/:id/role`
+- `PUT /api/users/:id/deactivate`
+
 ## Role Permissions
 
 ### Viewer
@@ -88,6 +94,9 @@ http://localhost:5000
 - Full access to records
 - Full access to dashboard data
 - Can create, update, and soft delete records
+- Can view all users
+- Can assign roles
+- Can deactivate user accounts
 
 ## Status Codes
 
